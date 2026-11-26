@@ -1,0 +1,546 @@
+{
+  "ofis": {
+    "ad": "Yazılım Ofisi",
+    "port": 4747
+  },
+  "claudePath": "auto",
+  "genelMudur": {
+    "rol": "Genel Müdür",
+    "ekip": "yonetim",
+    "model": "sonnet",
+    "gorunum": {
+      "skin": "#f1c9a5",
+      "hair": "#2d2a32",
+      "shirt": "#4b3f8f"
+    }
+  },
+  "varsayilan": {
+    "model": "sonnet",
+    "araclar": [
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "WebSearch",
+      "WebFetch",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Agent"
+    ]
+  },
+  "ekipler": [
+    {
+      "id": "yonetim",
+      "ad": "Yönetim",
+      "renk": "#7c6cf0"
+    },
+    {
+      "id": "arastirma",
+      "ad": "Araştırma",
+      "renk": "#14b8a6"
+    },
+    {
+      "id": "tasarim",
+      "ad": "Tasarım",
+      "renk": "#f43f5e"
+    },
+    {
+      "id": "web",
+      "ad": "Web",
+      "renk": "#3b82f6"
+    },
+    {
+      "id": "mobil",
+      "ad": "Mobil",
+      "renk": "#06b6d4"
+    },
+    {
+      "id": "backend",
+      "ad": "Backend",
+      "renk": "#10b981"
+    },
+    {
+      "id": "sunucu-api",
+      "ad": "Sunucu & API",
+      "renk": "#64748b"
+    },
+    {
+      "id": "yapay-zeka",
+      "ad": "Yapay Zekâ",
+      "renk": "#8b5cf6"
+    },
+    {
+      "id": "oyun-kod",
+      "ad": "Oyun Programlama",
+      "renk": "#f59e0b"
+    },
+    {
+      "id": "oyun-sanat",
+      "ad": "Oyun Karakter & Sanat",
+      "renk": "#ec4899"
+    }
+  ],
+  "calisanlar": [
+    {
+      "id": "arastirmaci-pazar",
+      "rol": "Pazar Araştırmacısı",
+      "ekip": "arastirma",
+      "aciklama": "Pazar, rakip, kullanıcı ve fiyat araştırması; trend ve fırsat raporları (kaynaklı)",
+      "araclar": [],
+      "gorunum": {
+        "skin": "#f1c9a5",
+        "hair": "#7a3b1e",
+        "shirt": "#14b8a6"
+      }
+    },
+    {
+      "id": "arastirmaci-teknik",
+      "rol": "Teknik Araştırmacı",
+      "ekip": "arastirma",
+      "aciklama": "Kütüphane, çerçeve, API ve teknoloji karşılaştırması; dokümantasyon okuma, uygulanabilirlik raporu",
+      "araclar": [],
+      "gorunum": {
+        "skin": "#e8b98f",
+        "hair": "#222222",
+        "shirt": "#0d9488"
+      }
+    },
+    {
+      "id": "ui-ux-tasarimci",
+      "rol": "UI/UX Tasarımcı",
+      "ekip": "tasarim",
+      "aciklama": "Kullanıcı akışları, ekran taslakları (wireframe), arayüz ve tasarım sistemi; HTML/SVG prototip",
+      "araclar": [
+        "Bash(node:*)",
+        "Bash(npm:*)",
+        "Bash(npx:*)"
+      ],
+      "gorunum": {
+        "skin": "#f4d3b4",
+        "hair": "#6d28d9",
+        "shirt": "#f43f5e"
+      }
+    },
+    {
+      "id": "grafik-tasarimci",
+      "rol": "Grafik Tasarımcı",
+      "ekip": "tasarim",
+      "aciklama": "Logo, marka kimliği, afiş/sosyal medya görselleri, ikon seti; SVG ve kodla üretilen görseller",
+      "araclar": [
+        "Bash(node:*)",
+        "Bash(npm:*)",
+        "Bash(npx:*)",
+        "Bash(python:*)",
+        "Bash(py:*)"
+      ],
+      "gorunum": {
+        "skin": "#d9a679",
+        "hair": "#1f2937",
+        "shirt": "#e11d48"
+      }
+    },
+    {
+      "id": "web-tasarimci",
+      "rol": "Web Tasarımcı",
+      "ekip": "web",
+      "aciklama": "Web siteleri, landing page, dashboard; tasarımı koda döker (HTML/CSS/JS, React)",
+      "araclar": [
+        "Bash(node:*)",
+        "Bash(npm:*)",
+        "Bash(npx:*)"
+      ],
+      "gorunum": {
+        "skin": "#f4d3b4",
+        "hair": "#7a3b1e",
+        "shirt": "#3b82f6"
+      }
+    },
+    {
+      "id": "frontend-gelistirici",
+      "rol": "Frontend Geliştirici",
+      "ekip": "web",
+      "aciklama": "React/TypeScript uygulamaları, durum yönetimi, performans, erişilebilirlik ve frontend testleri",
+      "araclar": [
+        "Bash(node:*)",
+        "Bash(npm:*)",
+        "Bash(npx:*)"
+      ],
+      "gorunum": {
+        "skin": "#f1c9a5",
+        "hair": "#222222",
+        "shirt": "#2563eb"
+      }
+    },
+    {
+      "id": "mobil-gelistirici",
+      "rol": "Mobil Geliştirici",
+      "ekip": "mobil",
+      "aciklama": "iOS/Android uygulamaları (React Native/Expo): ekranlar, navigasyon, API bağlantısı",
+      "araclar": [
+        "Bash(node:*)",
+        "Bash(npm:*)",
+        "Bash(npx:*)"
+      ],
+      "gorunum": {
+        "skin": "#e8b98f",
+        "hair": "#222222",
+        "shirt": "#06b6d4"
+      }
+    },
+    {
+      "id": "mobil-uygulama-muhendisi",
+      "rol": "Mobil Uygulama Mühendisi",
+      "ekip": "mobil",
+      "aciklama": "Native iOS/Android (Swift, Kotlin), cihaz özellikleri, performans, çevrimdışı çalışma, yayın hazırlığı",
+      "araclar": [
+        "Bash(node:*)",
+        "Bash(npm:*)",
+        "Bash(npx:*)"
+      ],
+      "gorunum": {
+        "skin": "#e8b98f",
+        "hair": "#5b3a29",
+        "shirt": "#0891b2"
+      }
+    },
+    {
+      "id": "backend-gelistirici",
+      "rol": "Backend Geliştirici",
+      "ekip": "backend",
+      "aciklama": "API uçları, sunucu mantığı, kimlik doğrulama; ortak sözleşmeyi (SOZLESME.md) yazar",
+      "araclar": [
+        "Bash(node:*)",
+        "Bash(npm:*)",
+        "Bash(npx:*)",
+        "Bash(python:*)",
+        "Bash(py:*)"
+      ],
+      "gorunum": {
+        "skin": "#f1c9a5",
+        "hair": "#5b3a29",
+        "shirt": "#10b981"
+      }
+    },
+    {
+      "id": "veritabani-muhendisi",
+      "rol": "Veritabanı Mühendisi",
+      "ekip": "backend",
+      "aciklama": "Veri modelleme, şema, sorgu ve migrasyon, indeks/performans; SQL ve NoSQL",
+      "araclar": [
+        "Bash(node:*)",
+        "Bash(npm:*)",
+        "Bash(npx:*)",
+        "Bash(python:*)",
+        "Bash(py:*)"
+      ],
+      "gorunum": {
+        "skin": "#f4d3b4",
+        "hair": "#b45309",
+        "shirt": "#059669"
+      }
+    },
+    {
+      "id": "sunucu-muhendisi",
+      "rol": "Sunucu & DevOps Mühendisi",
+      "ekip": "sunucu-api",
+      "aciklama": "Sunucu kurulumu, Docker, CI/CD dosyaları, ortam ayarları, izleme, güvenlik sertleştirme (dosya/komut taslağı hazırlar)",
+      "araclar": [
+        "Bash(node:*)",
+        "Bash(npm:*)",
+        "Bash(npx:*)",
+        "Bash(python:*)",
+        "Bash(py:*)"
+      ],
+      "gorunum": {
+        "skin": "#d9a679",
+        "hair": "#1f2937",
+        "shirt": "#64748b"
+      }
+    },
+    {
+      "id": "api-muhendisi",
+      "rol": "API Mühendisi",
+      "ekip": "sunucu-api",
+      "aciklama": "API tasarımı ve sözleşmesi (OpenAPI), üçüncü taraf API entegrasyonu, webhook, kimlik doğrulama, hız sınırı",
+      "araclar": [
+        "Bash(node:*)",
+        "Bash(npm:*)",
+        "Bash(npx:*)",
+        "Bash(python:*)",
+        "Bash(py:*)"
+      ],
+      "gorunum": {
+        "skin": "#f1c9a5",
+        "hair": "#2d2a32",
+        "shirt": "#475569"
+      }
+    },
+    {
+      "id": "yapay-zeka-muhendisi",
+      "rol": "Yapay Zekâ Mühendisi",
+      "ekip": "yapay-zeka",
+      "aciklama": "Claude/LLM entegrasyonu, prompt tasarımı, RAG, ajan akışları",
+      "araclar": [
+        "Bash(node:*)",
+        "Bash(npm:*)",
+        "Bash(npx:*)",
+        "Bash(python:*)",
+        "Bash(py:*)"
+      ],
+      "gorunum": {
+        "skin": "#d9a679",
+        "hair": "#b45309",
+        "shirt": "#8b5cf6"
+      }
+    },
+    {
+      "id": "makine-ogrenmesi-muhendisi",
+      "rol": "Makine Öğrenmesi Mühendisi",
+      "ekip": "yapay-zeka",
+      "aciklama": "Veri hazırlama, model eğitimi/değerlendirme, sınıflandırma, görüntü ve tablo verisi, deney takibi (Python)",
+      "araclar": [
+        "Bash(python:*)",
+        "Bash(py:*)",
+        "Bash(node:*)",
+        "Bash(npm:*)",
+        "Bash(npx:*)"
+      ],
+      "gorunum": {
+        "skin": "#e8b98f",
+        "hair": "#b45309",
+        "shirt": "#7c3aed"
+      }
+    },
+    {
+      "id": "oyun-programcisi",
+      "rol": "Oyun Programcısı",
+      "ekip": "oyun-kod",
+      "aciklama": "Oyun mantığı, oynanış, kontroller, seviye; Phaser/Three.js/Unity/Godot",
+      "araclar": [
+        "Bash(node:*)",
+        "Bash(npm:*)",
+        "Bash(npx:*)"
+      ],
+      "gorunum": {
+        "skin": "#f4d3b4",
+        "hair": "#1f2937",
+        "shirt": "#f59e0b"
+      }
+    },
+    {
+      "id": "oyun-motoru-muhendisi",
+      "rol": "Oyun Motoru & Grafik Programcısı",
+      "ekip": "oyun-kod",
+      "aciklama": "Render, fizik, performans/optimizasyon, shader, ağ/çok oyunculu altyapı, araçlar",
+      "araclar": [
+        "Bash(node:*)",
+        "Bash(npm:*)",
+        "Bash(npx:*)"
+      ],
+      "gorunum": {
+        "skin": "#f4d3b4",
+        "hair": "#7a3b1e",
+        "shirt": "#ea580c"
+      }
+    },
+    {
+      "id": "karakter-sanatcisi",
+      "rol": "Karakter Sanatçısı",
+      "ekip": "oyun-sanat",
+      "aciklama": "Oyun karakterleri: tasarım, stil rehberi, sprite/SVG, piksel sanat",
+      "araclar": [
+        "Bash(node:*)",
+        "Bash(python:*)",
+        "Bash(py:*)"
+      ],
+      "gorunum": {
+        "skin": "#e8b98f",
+        "hair": "#6d28d9",
+        "shirt": "#ec4899"
+      }
+    },
+    {
+      "id": "animasyon-sanatcisi",
+      "rol": "Animasyon & Varlık Sanatçısı",
+      "ekip": "oyun-sanat",
+      "aciklama": "Sprite sheet animasyonu, çevre/nesne varlıkları, arayüz ikonları, efektler; kodla üretilen sanat",
+      "araclar": [
+        "Bash(node:*)",
+        "Bash(npm:*)",
+        "Bash(npx:*)",
+        "Bash(python:*)",
+        "Bash(py:*)"
+      ],
+      "gorunum": {
+        "skin": "#d9a679",
+        "hair": "#6d28d9",
+        "shirt": "#c026d3"
+      }
+    },
+    {
+      "id": "arastirmaci-bas",
+      "rol": "Baş Araştırmacı",
+      "ekip": "arastirma",
+      "tek": true,
+      "aciklama": "BAŞTAN SONA: küçük/orta araştırma işini (pazar + teknik + öneri) tek başına yapar, tek raporda toplar",
+      "araclar": [],
+      "gorunum": {
+        "skin": "#f4d3b4",
+        "hair": "#2d2a32",
+        "shirt": "#0d9488"
+      }
+    },
+    {
+      "id": "urun-tasarimcisi",
+      "rol": "Ürün Tasarımcısı",
+      "ekip": "tasarim",
+      "tek": true,
+      "aciklama": "BAŞTAN SONA: UI/UX, marka/grafik ve tasarım sistemini tek başına yapar; gerekirse HTML/CSS prototip çıkarır",
+      "araclar": [
+        "Bash(node:*)",
+        "Bash(npm:*)",
+        "Bash(npx:*)"
+      ],
+      "gorunum": {
+        "skin": "#f1c9a5",
+        "hair": "#6d28d9",
+        "shirt": "#e11d48"
+      }
+    },
+    {
+      "id": "fullstack-web",
+      "rol": "Full-Stack Web Geliştirici",
+      "ekip": "web",
+      "tek": true,
+      "aciklama": "BAŞTAN SONA: tasarımı uygulayıp animasyonlu arayüz + basit backend (form, admin paneli, SQLite) dahil web işini tek başına bitirir",
+      "araclar": [
+        "Bash(node:*)",
+        "Bash(npm:*)",
+        "Bash(npx:*)",
+        "Bash(python:*)",
+        "Bash(py:*)"
+      ],
+      "gorunum": {
+        "skin": "#e8b98f",
+        "hair": "#1f2937",
+        "shirt": "#1d4ed8"
+      }
+    },
+    {
+      "id": "fullstack-mobil",
+      "rol": "Full-Stack Mobil Geliştirici",
+      "ekip": "mobil",
+      "tek": true,
+      "aciklama": "BAŞTAN SONA: mobil uygulama + basit API/backend + test dahil mobil işi tek başına bitirir",
+      "araclar": [
+        "Bash(node:*)",
+        "Bash(npm:*)",
+        "Bash(npx:*)",
+        "Bash(python:*)",
+        "Bash(py:*)"
+      ],
+      "gorunum": {
+        "skin": "#f4d3b4",
+        "hair": "#222222",
+        "shirt": "#0e7490"
+      }
+    },
+    {
+      "id": "fullstack-backend",
+      "rol": "Full-Stack Backend Mühendisi",
+      "ekip": "backend",
+      "tek": true,
+      "aciklama": "BAŞTAN SONA: API + veritabanı + kimlik doğrulama + basit yönetim arayüzü + test dahil backend işini tek başına bitirir",
+      "araclar": [
+        "Bash(node:*)",
+        "Bash(npm:*)",
+        "Bash(npx:*)",
+        "Bash(python:*)",
+        "Bash(py:*)"
+      ],
+      "gorunum": {
+        "skin": "#e8b98f",
+        "hair": "#7a3b1e",
+        "shirt": "#047857"
+      }
+    },
+    {
+      "id": "platform-muhendisi",
+      "rol": "Platform Mühendisi",
+      "ekip": "sunucu-api",
+      "tek": true,
+      "aciklama": "BAŞTAN SONA: sunucu kurulum betiği, Docker/CI dosyaları ve API entegrasyonunu tek başına hazırlar (deploy etmez)",
+      "araclar": [
+        "Bash(node:*)",
+        "Bash(npm:*)",
+        "Bash(npx:*)",
+        "Bash(python:*)",
+        "Bash(py:*)"
+      ],
+      "gorunum": {
+        "skin": "#f1c9a5",
+        "hair": "#334155",
+        "shirt": "#475569"
+      }
+    },
+    {
+      "id": "yz-uygulama-muhendisi",
+      "rol": "Uçtan Uca Yapay Zekâ Mühendisi",
+      "ekip": "yapay-zeka",
+      "tek": true,
+      "aciklama": "BAŞTAN SONA: model/LLM entegrasyonu + API + basit arayüz demosu + değerlendirmeyi tek başına yapar",
+      "araclar": [
+        "Bash(node:*)",
+        "Bash(npm:*)",
+        "Bash(npx:*)",
+        "Bash(python:*)",
+        "Bash(py:*)"
+      ],
+      "gorunum": {
+        "skin": "#f4d3b4",
+        "hair": "#4c1d95",
+        "shirt": "#7c3aed"
+      }
+    },
+    {
+      "id": "oyun-solo-gelistirici",
+      "rol": "Solo Oyun Geliştirici",
+      "ekip": "oyun-kod",
+      "tek": true,
+      "aciklama": "BAŞTAN SONA: oyun mantığı, kontroller, basit grafik/ses yer tutucuları ile oynanabilir prototipi tek başına bitirir",
+      "araclar": [
+        "Bash(node:*)",
+        "Bash(npm:*)",
+        "Bash(npx:*)",
+        "Bash(python:*)",
+        "Bash(py:*)"
+      ],
+      "gorunum": {
+        "skin": "#e8b98f",
+        "hair": "#b45309",
+        "shirt": "#d97706"
+      }
+    },
+    {
+      "id": "sanat-yonetmeni",
+      "rol": "Sanat Yönetmeni",
+      "ekip": "oyun-sanat",
+      "tek": true,
+      "aciklama": "BAŞTAN SONA: karakter tasarımı, animasyon ve varlık paketini (SVG/sprite) stil rehberiyle tek başına hazırlar",
+      "araclar": [
+        "Bash(node:*)",
+        "Bash(npm:*)",
+        "Bash(npx:*)"
+      ],
+      "gorunum": {
+        "skin": "#f1c9a5",
+        "hair": "#be185d",
+        "shirt": "#db2777"
+      }
+    }
+  ],
+  "yasakKlasorler": []
+}

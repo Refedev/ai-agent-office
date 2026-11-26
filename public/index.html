@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ajan Ofisi</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">▦</span><b id="ofisAd">Ajan Ofisi</b></div>
+    <div class="pills">
+      <span class="pill live" id="pCalisan"><i></i><span>0 ajan çalışıyor</span></span>
+      <span class="pill" id="pToken">Bugün 0 token</span>
+      <span class="pill" id="pTutar" title="Aynı işi API ile yapsaydın ödeyeceğin tahmini tutar. Abonelikle kartından çekilmez, kullanım limitinden düşer.">≈ $0,00</span>
+      <button type="button" class="pill btn" id="bildirimBtn" title="Görev bitince tarayıcı bildirimi gönderir">🔔 Bildirimleri aç</button>
+      <span class="pill off" id="pBag" hidden>bağlantı koptu…</span>
+    </div>
+  </header>
+  <div id="uyari" class="warn" hidden></div>
+
+  <main class="layout">
+    <section class="stage">
+      <div id="view" class="view"></div>
+      <div class="zoom" aria-label="Kamera">
+        <button type="button" data-z="in" title="Yakınlaştır">+</button>
+        <button type="button" data-z="out" title="Uzaklaştır">−</button>
+        <button type="button" data-z="fit" title="Ekrana sığdır (Home)">⤢</button>
+        <button type="button" data-z="rl" title="Sola döndür (Q)">⟲</button>
+        <button type="button" data-z="rr" title="Sağa döndür (E)">⟳</button>
+      </div>
+      <div class="hint">Tekerlek: yakınlaştır · Sürükle: kaydır · Sağ tuşla sürükle: döndür/eğ · Q/E: 90° döndür · WASD/oklar: gez · Karaktere tıkla: sohbet</div>
+      <form id="gorevForm" class="cmd" autocomplete="off">
+        <label class="sel"><span>Kime</span><select id="hedef"></select></label>
+        <label class="sel"><span>Proje</span><select id="proje"></select></label>
+        <button type="button" id="projeEkle" class="ghost" title="Bilgisayarındaki mevcut bir proje klasörünü ekle">＋</button>
+        <label class="demo" title="Token harcamadan sahte bir akış oynatır"><input type="checkbox" id="demo"> Demo</label>
+        <input id="metin" type="text" placeholder="Ekibe bir görev ver… ör. &quot;Restoran için tek sayfalık site yap, rezervasyon API'si de olsun&quot;" maxlength="4000">
+        <button type="submit" id="gonder">Görevi ver</button>
+      </form>
+      <div id="formErr" class="formerr" hidden></div>
+    </section>
+
+    <aside class="side">
+      <nav class="tabs">
+        <button class="on" data-tab="ajanlar">Ajanlar</button>
+        <button data-tab="gorevler">Görevler</button>
+        <button data-tab="token">Token</button>
+        <button data-tab="akis">Akış</button>
+      </nav>
+      <div class="pane on" id="tab-ajanlar"></div>
+      <div class="pane" id="tab-gorevler"></div>
+      <div class="pane" id="tab-token"></div>
+      <div class="pane" id="tab-akis"></div>
+
+      <div id="chatView" class="chatview" hidden>
+        <div class="chat-h">
+          <button type="button" id="chatBack" title="Ajanlar listesine dön">←</button>
+          <div class="chat-title"><b id="chatName"></b><small id="chatSub"></small></div>
+          <select id="chatModel" class="chat-model" aria-label="Model"></select>
+          <button type="button" id="chatStop" class="danger" hidden>■ Durdur</button>
+          <button type="button" id="chatArka" class="danger" hidden title="Ajanın arka planda açık bıraktığı sunucu/işlemi kapatır">🟢 Arkada çalışan işlemi kapat</button>
+          <button type="button" id="chatReset" title="Bu ajanla yeni bir sohbet başlat">Yeni sohbet</button>
+          <button type="button" id="chatDel" class="danger" title="Bu ajanı ofisten kaldır" hidden>Kaldır</button>
+        </div>
+        <div id="chatMsgs" class="chat-msgs"></div>
+        <form id="chatForm" class="chat-form" autocomplete="off">
+          <textarea id="chatInput" rows="2" placeholder="Mesajını yaz… (Enter gönderir, Shift+Enter yeni satır)"></textarea>
+          <button type="submit" id="chatSend">Gönder</button>
+        </form>
+      </div>
+    </aside>
+  </main>
+  <dialog id="projeDlg">
+    <div class="dlg-head"><b>Projeler</b><button type="button" class="x" id="projeKapat" aria-label="Kapat">×</button></div>
+    <p class="dlg-note">Çalışanlar yalnızca burada eklediğin klasörlere (ve ofisin <code>projeler</code> klasörüne) erişir. Oradaki dosyaları okuyup düzenleyebilirler, silmezler. Büyük bir değişiklikten önce projenin yedeğini ya da git kaydını al.</p>
+    <div class="dlg-add">
+      <input id="projeYol" type="text" placeholder="Tam yol, ör. C:\Users\sen\Desktop\projem" autocomplete="off">
+      <button type="button" id="projeYolEkle">Ekle</button>
+    </div>
+    <div id="projeErr" class="dlg-err" hidden></div>
+    <h4>Ekli projeler</h4>
+    <div id="projeKayitli"></div>
+    <h4>Masaüstünde bulunanlar</h4>
+    <div id="projeOneri"></div>
+  </dialog>
+  <dialog id="ajanDlg">
+    <div class="dlg-head"><b>Yeni ajan ekle</b><button type="button" class="x" id="ajanKapat" aria-label="Kapat">×</button></div>
+    <p class="dlg-note">Ajan, ofiste kendi masasıyla ve <code>calisanlar</code> klasöründe kendi iş tanımıyla (CLAUDE.md) oluşturulur. İstediğin zaman sohbetten ya da görev vererek çalıştırabilirsin.</p>
+    <form id="ajanForm" class="fform" autocomplete="off">
+      <label>Unvan<input id="ajRol" type="text" maxlength="40" placeholder="ör. Veri Analisti"></label>
+      <label>Ne iş yapacak?<textarea id="ajAcik" rows="4" maxlength="3000" placeholder="ör. Satış verilerini okur, haftalık özet ve grafik hazırlar. Tahmin yürütmez, veri yoksa söyler."></textarea></label>
+      <div class="frow">
+        <label>Ekip / oda<select id="ajEkip"></select></label>
+        <label>Model<select id="ajModel"><option value="sonnet">Sonnet (dengeli)</option><option value="opus">Opus (en güçlü, pahalı)</option><option value="haiku">Haiku (hızlı, ucuz)</option></select></label>
+      </div>
+      <div id="ajYeniEkip" class="frow" hidden>
+        <label>Yeni ekip adı<input id="ajYeniAd" type="text" maxlength="30" placeholder="ör. Veri Ekibi"></label>
+        <label>Oda rengi<input id="ajYeniRenk" type="color" value="#8b5cf6"></label>
+      </div>
+      <div class="frow">
+        <label>Yetki<select id="ajYetki"><option value="okur">Sadece okur (dosya okur, internette arar)</option><option value="yazar" selected>Dosya yazar (rapor, taslak, kod)</option><option value="gelistirici">Komut çalıştırır (node, npm, python, git okuma)</option></select></label>
+        <label>Gömlek rengi<input id="ajRenk" type="color" value="#ef4444"></label>
+      </div>
+      <div id="ajanErr" class="dlg-err" hidden></div>
+      <div class="frow end"><button type="button" id="ajanIptal" class="ghost2">Vazgeç</button><button type="submit" id="ajanOlustur">Ajanı ekle</button></div>
+    </form>
+  </dialog>
+  <script src="/office3d.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
