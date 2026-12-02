@@ -3,11 +3,11 @@
     "ad": "Yazılım Ofisi",
     "port": 4747
   },
-  "claudePath": "auto",
+  "agyPath": "auto",
   "genelMudur": {
     "rol": "Genel Müdür",
     "ekip": "yonetim",
-    "model": "sonnet",
+    "model": "gemini-4-hydrogen-high",
     "gorunum": {
       "skin": "#f1c9a5",
       "hair": "#2d2a32",
@@ -15,20 +15,21 @@
     }
   },
   "varsayilan": {
-    "model": "sonnet",
+    "model": "gemini-4-hydrogen-high",
     "araclar": [
-      "Read",
-      "Write",
-      "Edit",
-      "Glob",
-      "Grep",
-      "WebSearch",
-      "WebFetch",
-      "Bash(git status:*)",
-      "Bash(git diff:*)",
-      "Bash(git log:*)",
-      "Bash(git show:*)",
-      "Agent"
+      "read_file",
+      "write_file",
+      "edit_file",
+      "find_by_name",
+      "grep_search",
+      "list_dir",
+      "search_web",
+      "read_url_content",
+      "run_command(git status:*)",
+      "run_command(git diff:*)",
+      "run_command(git log:*)",
+      "run_command(git show:*)",
+      "invoke_subagent"
     ]
   },
   "ekipler": [
@@ -114,9 +115,9 @@
       "ekip": "tasarim",
       "aciklama": "Kullanıcı akışları, ekran taslakları (wireframe), arayüz ve tasarım sistemi; HTML/SVG prototip",
       "araclar": [
-        "Bash(node:*)",
-        "Bash(npm:*)",
-        "Bash(npx:*)"
+        "run_command(node:*)",
+        "run_command(npm:*)",
+        "run_command(npx:*)"
       ],
       "gorunum": {
         "skin": "#f4d3b4",
@@ -130,11 +131,11 @@
       "ekip": "tasarim",
       "aciklama": "Logo, marka kimliği, afiş/sosyal medya görselleri, ikon seti; SVG ve kodla üretilen görseller",
       "araclar": [
-        "Bash(node:*)",
-        "Bash(npm:*)",
-        "Bash(npx:*)",
-        "Bash(python:*)",
-        "Bash(py:*)"
+        "run_command(node:*)",
+        "run_command(npm:*)",
+        "run_command(npx:*)",
+        "run_command(python:*)",
+        "run_command(py:*)"
       ],
       "gorunum": {
         "skin": "#d9a679",
@@ -148,9 +149,9 @@
       "ekip": "web",
       "aciklama": "Web siteleri, landing page, dashboard; tasarımı koda döker (HTML/CSS/JS, React)",
       "araclar": [
-        "Bash(node:*)",
-        "Bash(npm:*)",
-        "Bash(npx:*)"
+        "run_command(node:*)",
+        "run_command(npm:*)",
+        "run_command(npx:*)"
       ],
       "gorunum": {
         "skin": "#f4d3b4",
@@ -164,9 +165,9 @@
       "ekip": "web",
       "aciklama": "React/TypeScript uygulamaları, durum yönetimi, performans, erişilebilirlik ve frontend testleri",
       "araclar": [
-        "Bash(node:*)",
-        "Bash(npm:*)",
-        "Bash(npx:*)"
+        "run_command(node:*)",
+        "run_command(npm:*)",
+        "run_command(npx:*)"
       ],
       "gorunum": {
         "skin": "#f1c9a5",
@@ -180,9 +181,9 @@
       "ekip": "mobil",
       "aciklama": "iOS/Android uygulamaları (React Native/Expo): ekranlar, navigasyon, API bağlantısı",
       "araclar": [
-        "Bash(node:*)",
-        "Bash(npm:*)",
-        "Bash(npx:*)"
+        "run_command(node:*)",
+        "run_command(npm:*)",
+        "run_command(npx:*)"
       ],
       "gorunum": {
         "skin": "#e8b98f",
@@ -196,9 +197,9 @@
       "ekip": "mobil",
       "aciklama": "Native iOS/Android (Swift, Kotlin), cihaz özellikleri, performans, çevrimdışı çalışma, yayın hazırlığı",
       "araclar": [
-        "Bash(node:*)",
-        "Bash(npm:*)",
-        "Bash(npx:*)"
+        "run_command(node:*)",
+        "run_command(npm:*)",
+        "run_command(npx:*)"
       ],
       "gorunum": {
         "skin": "#e8b98f",
@@ -212,11 +213,11 @@
       "ekip": "backend",
       "aciklama": "API uçları, sunucu mantığı, kimlik doğrulama; ortak sözleşmeyi (SOZLESME.md) yazar",
       "araclar": [
-        "Bash(node:*)",
-        "Bash(npm:*)",
-        "Bash(npx:*)",
-        "Bash(python:*)",
-        "Bash(py:*)"
+        "run_command(node:*)",
+        "run_command(npm:*)",
+        "run_command(npx:*)",
+        "run_command(python:*)",
+        "run_command(py:*)"
       ],
       "gorunum": {
         "skin": "#f1c9a5",
@@ -230,11 +231,11 @@
       "ekip": "backend",
       "aciklama": "Veri modelleme, şema, sorgu ve migrasyon, indeks/performans; SQL ve NoSQL",
       "araclar": [
-        "Bash(node:*)",
-        "Bash(npm:*)",
-        "Bash(npx:*)",
-        "Bash(python:*)",
-        "Bash(py:*)"
+        "run_command(node:*)",
+        "run_command(npm:*)",
+        "run_command(npx:*)",
+        "run_command(python:*)",
+        "run_command(py:*)"
       ],
       "gorunum": {
         "skin": "#f4d3b4",
@@ -248,11 +249,11 @@
       "ekip": "sunucu-api",
       "aciklama": "Sunucu kurulumu, Docker, CI/CD dosyaları, ortam ayarları, izleme, güvenlik sertleştirme (dosya/komut taslağı hazırlar)",
       "araclar": [
-        "Bash(node:*)",
-        "Bash(npm:*)",
-        "Bash(npx:*)",
-        "Bash(python:*)",
-        "Bash(py:*)"
+        "run_command(node:*)",
+        "run_command(npm:*)",
+        "run_command(npx:*)",
+        "run_command(python:*)",
+        "run_command(py:*)"
       ],
       "gorunum": {
         "skin": "#d9a679",
@@ -266,11 +267,11 @@
       "ekip": "sunucu-api",
       "aciklama": "API tasarımı ve sözleşmesi (OpenAPI), üçüncü taraf API entegrasyonu, webhook, kimlik doğrulama, hız sınırı",
       "araclar": [
-        "Bash(node:*)",
-        "Bash(npm:*)",
-        "Bash(npx:*)",
-        "Bash(python:*)",
-        "Bash(py:*)"
+        "run_command(node:*)",
+        "run_command(npm:*)",
+        "run_command(npx:*)",
+        "run_command(python:*)",
+        "run_command(py:*)"
       ],
       "gorunum": {
         "skin": "#f1c9a5",
@@ -282,13 +283,13 @@
       "id": "yapay-zeka-muhendisi",
       "rol": "Yapay Zekâ Mühendisi",
       "ekip": "yapay-zeka",
-      "aciklama": "Claude/LLM entegrasyonu, prompt tasarımı, RAG, ajan akışları",
+      "aciklama": "Gemini/LLM entegrasyonu, prompt tasarımı, RAG, ajan akışları",
       "araclar": [
-        "Bash(node:*)",
-        "Bash(npm:*)",
-        "Bash(npx:*)",
-        "Bash(python:*)",
-        "Bash(py:*)"
+        "run_command(node:*)",
+        "run_command(npm:*)",
+        "run_command(npx:*)",
+        "run_command(python:*)",
+        "run_command(py:*)"
       ],
       "gorunum": {
         "skin": "#d9a679",
@@ -302,11 +303,11 @@
       "ekip": "yapay-zeka",
       "aciklama": "Veri hazırlama, model eğitimi/değerlendirme, sınıflandırma, görüntü ve tablo verisi, deney takibi (Python)",
       "araclar": [
-        "Bash(python:*)",
-        "Bash(py:*)",
-        "Bash(node:*)",
-        "Bash(npm:*)",
-        "Bash(npx:*)"
+        "run_command(python:*)",
+        "run_command(py:*)",
+        "run_command(node:*)",
+        "run_command(npm:*)",
+        "run_command(npx:*)"
       ],
       "gorunum": {
         "skin": "#e8b98f",
@@ -320,9 +321,9 @@
       "ekip": "oyun-kod",
       "aciklama": "Oyun mantığı, oynanış, kontroller, seviye; Phaser/Three.js/Unity/Godot",
       "araclar": [
-        "Bash(node:*)",
-        "Bash(npm:*)",
-        "Bash(npx:*)"
+        "run_command(node:*)",
+        "run_command(npm:*)",
+        "run_command(npx:*)"
       ],
       "gorunum": {
         "skin": "#f4d3b4",
@@ -336,9 +337,9 @@
       "ekip": "oyun-kod",
       "aciklama": "Render, fizik, performans/optimizasyon, shader, ağ/çok oyunculu altyapı, araçlar",
       "araclar": [
-        "Bash(node:*)",
-        "Bash(npm:*)",
-        "Bash(npx:*)"
+        "run_command(node:*)",
+        "run_command(npm:*)",
+        "run_command(npx:*)"
       ],
       "gorunum": {
         "skin": "#f4d3b4",
@@ -352,9 +353,9 @@
       "ekip": "oyun-sanat",
       "aciklama": "Oyun karakterleri: tasarım, stil rehberi, sprite/SVG, piksel sanat",
       "araclar": [
-        "Bash(node:*)",
-        "Bash(python:*)",
-        "Bash(py:*)"
+        "run_command(node:*)",
+        "run_command(python:*)",
+        "run_command(py:*)"
       ],
       "gorunum": {
         "skin": "#e8b98f",
@@ -368,11 +369,11 @@
       "ekip": "oyun-sanat",
       "aciklama": "Sprite sheet animasyonu, çevre/nesne varlıkları, arayüz ikonları, efektler; kodla üretilen sanat",
       "araclar": [
-        "Bash(node:*)",
-        "Bash(npm:*)",
-        "Bash(npx:*)",
-        "Bash(python:*)",
-        "Bash(py:*)"
+        "run_command(node:*)",
+        "run_command(npm:*)",
+        "run_command(npx:*)",
+        "run_command(python:*)",
+        "run_command(py:*)"
       ],
       "gorunum": {
         "skin": "#d9a679",
@@ -400,9 +401,9 @@
       "tek": true,
       "aciklama": "BAŞTAN SONA: UI/UX, marka/grafik ve tasarım sistemini tek başına yapar; gerekirse HTML/CSS prototip çıkarır",
       "araclar": [
-        "Bash(node:*)",
-        "Bash(npm:*)",
-        "Bash(npx:*)"
+        "run_command(node:*)",
+        "run_command(npm:*)",
+        "run_command(npx:*)"
       ],
       "gorunum": {
         "skin": "#f1c9a5",
@@ -417,11 +418,11 @@
       "tek": true,
       "aciklama": "BAŞTAN SONA: tasarımı uygulayıp animasyonlu arayüz + basit backend (form, admin paneli, SQLite) dahil web işini tek başına bitirir",
       "araclar": [
-        "Bash(node:*)",
-        "Bash(npm:*)",
-        "Bash(npx:*)",
-        "Bash(python:*)",
-        "Bash(py:*)"
+        "run_command(node:*)",
+        "run_command(npm:*)",
+        "run_command(npx:*)",
+        "run_command(python:*)",
+        "run_command(py:*)"
       ],
       "gorunum": {
         "skin": "#e8b98f",
@@ -436,11 +437,11 @@
       "tek": true,
       "aciklama": "BAŞTAN SONA: mobil uygulama + basit API/backend + test dahil mobil işi tek başına bitirir",
       "araclar": [
-        "Bash(node:*)",
-        "Bash(npm:*)",
-        "Bash(npx:*)",
-        "Bash(python:*)",
-        "Bash(py:*)"
+        "run_command(node:*)",
+        "run_command(npm:*)",
+        "run_command(npx:*)",
+        "run_command(python:*)",
+        "run_command(py:*)"
       ],
       "gorunum": {
         "skin": "#f4d3b4",
@@ -455,11 +456,11 @@
       "tek": true,
       "aciklama": "BAŞTAN SONA: API + veritabanı + kimlik doğrulama + basit yönetim arayüzü + test dahil backend işini tek başına bitirir",
       "araclar": [
-        "Bash(node:*)",
-        "Bash(npm:*)",
-        "Bash(npx:*)",
-        "Bash(python:*)",
-        "Bash(py:*)"
+        "run_command(node:*)",
+        "run_command(npm:*)",
+        "run_command(npx:*)",
+        "run_command(python:*)",
+        "run_command(py:*)"
       ],
       "gorunum": {
         "skin": "#e8b98f",
@@ -474,11 +475,11 @@
       "tek": true,
       "aciklama": "BAŞTAN SONA: sunucu kurulum betiği, Docker/CI dosyaları ve API entegrasyonunu tek başına hazırlar (deploy etmez)",
       "araclar": [
-        "Bash(node:*)",
-        "Bash(npm:*)",
-        "Bash(npx:*)",
-        "Bash(python:*)",
-        "Bash(py:*)"
+        "run_command(node:*)",
+        "run_command(npm:*)",
+        "run_command(npx:*)",
+        "run_command(python:*)",
+        "run_command(py:*)"
       ],
       "gorunum": {
         "skin": "#f1c9a5",
@@ -493,11 +494,11 @@
       "tek": true,
       "aciklama": "BAŞTAN SONA: model/LLM entegrasyonu + API + basit arayüz demosu + değerlendirmeyi tek başına yapar",
       "araclar": [
-        "Bash(node:*)",
-        "Bash(npm:*)",
-        "Bash(npx:*)",
-        "Bash(python:*)",
-        "Bash(py:*)"
+        "run_command(node:*)",
+        "run_command(npm:*)",
+        "run_command(npx:*)",
+        "run_command(python:*)",
+        "run_command(py:*)"
       ],
       "gorunum": {
         "skin": "#f4d3b4",
@@ -512,11 +513,11 @@
       "tek": true,
       "aciklama": "BAŞTAN SONA: oyun mantığı, kontroller, basit grafik/ses yer tutucuları ile oynanabilir prototipi tek başına bitirir",
       "araclar": [
-        "Bash(node:*)",
-        "Bash(npm:*)",
-        "Bash(npx:*)",
-        "Bash(python:*)",
-        "Bash(py:*)"
+        "run_command(node:*)",
+        "run_command(npm:*)",
+        "run_command(npx:*)",
+        "run_command(python:*)",
+        "run_command(py:*)"
       ],
       "gorunum": {
         "skin": "#e8b98f",
@@ -531,9 +532,9 @@
       "tek": true,
       "aciklama": "BAŞTAN SONA: karakter tasarımı, animasyon ve varlık paketini (SVG/sprite) stil rehberiyle tek başına hazırlar",
       "araclar": [
-        "Bash(node:*)",
-        "Bash(npm:*)",
-        "Bash(npx:*)"
+        "run_command(node:*)",
+        "run_command(npm:*)",
+        "run_command(npx:*)"
       ],
       "gorunum": {
         "skin": "#f1c9a5",

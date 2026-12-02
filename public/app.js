@@ -9,9 +9,26 @@ const hhmm = (ms) => new Date(ms).toLocaleTimeString('tr-TR', { hour: '2-digit',
 const jpost = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
 
 let S = null;
-let floorKey = '', lastTasks = '', lastTokens = '', lastFeed = '', lastProj = '', lastAgents = '';
+let floorKey = '', lastTasks = '', lastTokens = '', lastFeed = '', lastProj = '', lastAgents = '', lastModels = '';
 const openSteps = new Set();
 let focusTask = null;
+
+function modelList() { return (S && S.modeller && Array.isArray(S.modeller.secenekler)) ? S.modeller.secenekler : []; }
+function modelInfo(id) { return modelList().find((m) => m.id === id) || null; }
+function modelName(id) { const m = modelInfo(id); return m ? m.ad : (id || ''); }
+function modelDesc(id) { const m = modelInfo(id); return m ? (m.tamAd + (m.aciklama ? ' — ' + m.aciklama : '')) : (id || ''); }
+function modelTier(id) { const m = modelInfo(id); return m && m.sinif ? m.sinif : 'balanced'; }
+function buildModelSelects(s) {
+  const k = JSON.stringify(s.modeller);
+  if (k === lastModels) return;
+  lastModels = k;
+  const sel = $('#ajModel');
+  if (!sel) return;
+  const cur = sel.value;
+  sel.innerHTML = (s.modeller.secenekler || []).map((m) => `<option value="${esc(m.id)}" title="${esc(m.aciklama || '')}">${esc(m.tamAd || m.ad)}</option>`).join('');
+  if ([...sel.options].some((o) => o.value === cur)) sel.value = cur;
+  else if (s.modeller.varsayilan && [...sel.options].some((o) => o.value === s.modeller.varsayilan)) sel.value = s.modeller.varsayilan;
+}
 
 function entities(s) {
   const g = s.genelMudur;
@@ -61,6 +78,7 @@ function update(s) {
   $('#ofisAd').textContent = s.ofis.ad;
   const key = JSON.stringify([s.ekipler, s.genelMudur, s.calisanlar.map((w) => [w.id, w.rol, w.ekip, w.gorunum])]);
   if (key !== floorKey) { floorKey = key; Office3D.build(s); buildSelect(s); buildEkipSelect(s); }
+  buildModelSelects(s);
   const pk = JSON.stringify(s.projeler);
   if (pk !== lastProj) { lastProj = pk; buildProjSelect(s); renderProjList(s); }
   let working = 0, tot = 0, cost = 0;
@@ -80,8 +98,8 @@ function update(s) {
   $('#pToken').textContent = `Bugün ${fmt(tot)} token`;
   $('#pTutar').textContent = money(cost);
   const warn = [];
-  if (!s.claudeVar) warn.push('Claude Code bulunamadı: yalnızca Demo çalışır. ofis.config.json içindeki claudePath alanına claude.exe yolunu yaz.');
-  if (s.apiAnahtariUyari) warn.push('ANTHROPIC_API_KEY tanımlı: Claude aboneliği yerine ücretli API kullanılabilir.');
+  if (!s.agyVar) warn.push('Google Antigravity CLI (agy) bulunamadı: yalnızca Demo çalışır. Antigravity CLI kurulu değilse kur ya da ofis.config.json içindeki agyPath alanına agy.exe yolunu yaz.');
+  if (s.apiAnahtariUyari) warn.push('GEMINI_API_KEY tanımlı: Google Antigravity hesabın yerine doğrudan ücretli Gemini API kullanılabilir.');
   const u = $('#uyari');
   u.hidden = !warn.length;
   u.textContent = warn.join('  ·  ');
@@ -157,8 +175,6 @@ dlg.addEventListener('click', async (e) => {
 });
 
 // ---------- Ajanlar sekmesi ----------
-const MODEL_AD = { haiku: 'Haiku', sonnet: 'Sonnet', opus: 'Opus' };
-const MODEL_ACIK = { haiku: 'en hızlı ve en ucuz; basit işler', sonnet: 'dengeli; çoğu iş için', opus: 'en güçlü; en çok limit yer' };
 const DLBL = { bosta: 'masasında', bekliyor: 'görevi alıyor', dusunuyor: 'başlıyor', calisiyor: 'çalışıyor', bitti: 'bitirdi', hata: 'hata' };
 function renderAgents(s) {
   const k = JSON.stringify([s.durum, s.kullanim.bugun, s.sohbet, s.bildirimler.map((n) => n.id), s.calisanlar.map((c) => c.id + c.model), s.genelMudur.model, s.modeller]);
@@ -175,21 +191,21 @@ function renderAgents(s) {
     return `<div class="arow" data-agent="${esc(e.id)}" title="${esc(e.aciklama || '')}">
       <span class="sw" style="background:${esc(e.gorunum.shirt)}">${esc(e.rol.slice(0, 1))}</span>
       <span class="ai"><b>${esc(e.rol)}${e.tek ? ' <em class="tek" title="Küçük ve orta işi tek başına, baştan sona yapar">⭐ baştan sona</em>' : ''}</b><small>${esc(sub)}</small></span>
-      <span class="ar">${badge}<span class="mchip m-${esc(e.model)}" title="${esc(MODEL_ACIK[e.model] || '')}">${esc(MODEL_AD[e.model] || e.model)}</span><br>${fmt(tok)}</span></div>`;
+      <span class="ar">${badge}<span class="mchip m-tier-${esc(modelTier(e.model))}" title="${esc(modelDesc(e.model))}">${esc(modelName(e.model))}</span><br>${fmt(tok)}</span></div>`;
   };
   const all = entities(s);
   const rows = s.ekipler.map((ek) => {
     const mem = all.filter((e) => e.ekip === ek.id);
     return mem.length ? `<div class="grp-h" style="--c:${esc(ek.renk)}"><i></i>${esc(ek.ad)}</div>${mem.map(rowOf).join('')}` : '';
   }).join('');
-  const opts = (cur, extra) => s.modeller.secenekler.map((m) => `<option value="${m}"${m === cur ? ' selected' : ''}>${MODEL_AD[m]}</option>`).join('') + (extra || '');
-  const bar = `<div class="modelbar"><label>Tüm ajanları şu modele ayarla</label><select id="modelHepsi"><option value="">Seç…</option>${opts('')}</select><small>Varsayılan: ${esc(MODEL_AD[s.modeller.varsayilan])} · Tek tek ayarlamak için ajana tıkla.</small></div>`;
+  const opts = (cur, extra) => (s.modeller.secenekler || []).map((m) => `<option value="${esc(m.id)}"${m.id === cur ? ' selected' : ''} title="${esc(m.aciklama || '')}">${esc(m.tamAd || m.ad)}</option>`).join('') + (extra || '');
+  const bar = `<div class="modelbar"><label>Tüm ajanları şu modele ayarla</label><select id="modelHepsi"><option value="">Seç…</option>${opts('')}</select><small>Varsayılan: ${esc(modelName(s.modeller.varsayilan))} · Tek tek ayarlamak için ajana tıkla.</small></div>`;
   $('#tab-ajanlar').innerHTML = bar + rows + '<button class="add-agent" id="yeniAjan">＋ Yeni ajan ekle</button>';
 }
 $('#tab-ajanlar').addEventListener('change', async (e) => {
   if (e.target.id !== 'modelHepsi' || !e.target.value) return;
   const m = e.target.value;
-  if (!confirm(`Genel müdür dahil tüm ajanlar ${MODEL_AD[m]} modelini kullansın mı? (Tek tek yaptığın ayarlar sıfırlanır.)`)) { e.target.value = ''; return; }
+  if (!confirm(`Genel müdür dahil tüm ajanlar ${modelName(m)} modelini kullansın mı? (Tek tek yaptığın ayarlar sıfırlanır.)`)) { e.target.value = ''; return; }
   const r = await jpost('/api/model', { hepsi: m });
   if (!r.ok) alert((await r.json()).hata || 'Model değiştirilemedi');
   lastAgents = '';
@@ -259,7 +275,7 @@ function renderTasks(s) {
         `<p class="gorev">${esc(st.gorev)}</p>`,
         st.rapor ? `<pre>${esc(st.rapor)}</pre>` : '',
         st.hata ? `<p class="err">${esc(st.hata)}</p>` : '',
-        st.sessionId ? `<code>cd calisanlar\\${esc(st.birim)} ; claude --resume ${esc(st.sessionId)}</code>` : '',
+        st.sessionId ? `<code>cd calisanlar\\${esc(st.birim)} ; agy --resume ${esc(st.sessionId)}</code>` : '',
       ].join('');
       return `<details data-k="${key}" ${openSteps.has(key) ? 'open' : ''}><summary><span class="dot ${st.durum}"></span>${esc(st.rol)}<small>${esc(DURUM[st.durum] || st.durum)}${tok ? ' · ' + tok : ''}</small></summary><div class="step-b">${body}</div></details>`;
     }).join('');
@@ -298,7 +314,7 @@ function renderTokens(s) {
     <div class="legend"><span><i style="background:#e8603c"></i>yeni</span><span><i style="background:#f2b9a6"></i>önbellek (tekrar okunan)</span></div>
     ${list}
     <h4>Son günler</h4>${days}
-    <div class="note">Ofis boştayken token harcamaz; sayaç yalnızca bir ajan iş yaparken ya da sohbette yanıt verirken ilerler. Büyük sayının çoğu genelde önbellektir: Claude her adımda talimatlarını ve o ana kadar okuduklarını yeniden okur. Tutar, aynı işi API ile yapsaydın ödeyeceğin tahmindir; abonelikle kartından çekilmez, kullanım limitinden düşer.</div>`;
+    <div class="note">Ofis boştayken token harcamaz; sayaç yalnızca bir ajan iş yaparken ya da sohbette yanıt verirken ilerler. Büyük sayının çoğu genelde önbellektir: Antigravity her adımda talimatlarını ve o ana kadar okuduklarını yeniden okur. Tutar, aynı işi API ile yapsaydın ödeyeceğin tahmindir; abonelikle kartından çekilmez, kullanım limitinden düşer.</div>`;
 }
 
 // ---------- Akış ----------
@@ -368,8 +384,12 @@ function md(t) {
 }
 function permInfo(it) {
   const g = it.girdi || {};
-  if (g.command) return g.command;
-  if (g.file_path) return g.file_path + (g.content ? '\n\n' + g.content : g.new_string ? '\n\n' + g.new_string : '');
+  if (g.CommandLine || g.command) return g.CommandLine || g.command;
+  const fp = g.Path || g.TargetFile || g.AbsolutePath || g.file_path || g.path;
+  if (fp) {
+    const body = g.Content || g.CodeContent || g.content || g.Replacement || g.new_string || '';
+    return fp + (body ? '\n\n' + body : '');
+  }
   return Object.entries(g).map(([k, v]) => `${k}: ${v}`).join('\n');
 }
 function itemHTML(it) {
@@ -380,18 +400,27 @@ function itemHTML(it) {
     case 'hata': return `<div class="m h" data-id="${it.id}">${esc(it.text)}</div>`;
     case 'arac': {
       const g = it.girdi || {};
+      const cmd = g.CommandLine || g.command;
+      const fp = g.Path || g.TargetFile || g.AbsolutePath || g.SearchPath || g.SearchDirectory || g.DirectoryPath || g.file_path || g.path;
+      const pat = g.Pattern || g.pattern;
+      const qry = g.Query || g.query;
+      const url = g.Url || g.url;
+      const desc = g.description || g.Role || g.TypeName;
+      const prm = g.Prompt || g.prompt;
+      const wr = g.Content || g.CodeContent || g.content;
+      const ed = g.Replacement || g.new_string;
       const girdi = [
-        g.command ? '$ ' + g.command : '',
-        g.file_path || g.path ? 'dosya: ' + (g.file_path || g.path) : '',
-        g.pattern ? 'aranan: ' + g.pattern : '', g.query ? 'sorgu: ' + g.query : '', g.url ? 'adres: ' + g.url : '',
-        g.description ? g.description : '', g.prompt ? g.prompt.slice(0, 400) : '',
-        g.content ? '— yazılan —\n' + g.content.slice(0, 700) : '', g.new_string ? '— yeni —\n' + g.new_string.slice(0, 500) : '',
+        cmd ? '$ ' + cmd : '',
+        fp ? 'dosya: ' + fp : '',
+        pat ? 'aranan: ' + pat : '', qry ? 'sorgu: ' + qry : '', url ? 'adres: ' + url : '',
+        desc ? desc : '', prm ? String(prm).slice(0, 400) : '',
+        wr ? '— yazılan —\n' + String(wr).slice(0, 700) : '', ed ? '— yeni —\n' + String(ed).slice(0, 500) : '',
       ].filter(Boolean).join('\n');
       const det = [girdi, it.sonuc ? '→ ' + it.sonuc : (it.sonuc === undefined && it.toolId && !it.toolId.startsWith('demo') ? '…' : '')].filter(Boolean).join('\n\n');
       return `<details class="tool" data-id="${it.id}"><summary>${esc(it.text)}${it.hata ? ' ⚠' : ''}</summary>${det ? `<pre>${esc(det)}</pre>` : ''}</details>`;
     }
     case 'gorevbas':
-      return `<div class="gbas" data-id="${it.id}"><b>📋 Görev #${it.gorevId}${it.model ? ` <span class="mchip m-${esc(it.model)}">${esc(MODEL_AD[it.model] || it.model)}</span>` : ''}</b><div>${esc(it.metin)}</div>${it.genel ? `<small>Genel hedef: ${esc(it.genel.slice(0, 300))}</small>` : ''}${it.proje ? `<small>Proje: ${esc(it.proje)}</small>` : ''}</div>`;
+      return `<div class="gbas" data-id="${it.id}"><b>📋 Görev #${it.gorevId}${it.model ? ` <span class="mchip m-tier-${esc(modelTier(it.model))}">${esc(modelName(it.model))}</span>` : ''}</b><div>${esc(it.metin)}</div>${it.genel ? `<small>Genel hedef: ${esc(it.genel.slice(0, 300))}</small>` : ''}${it.proje ? `<small>Proje: ${esc(it.proje)}</small>` : ''}</div>`;
     case 'plan':
       return `<div class="gbas plan" data-id="${it.id}"><b>🗺 Plan</b>${it.ozet ? `<div>${esc(it.ozet)}</div>` : ''}<ol>${(it.adimlar || []).map((a) => `<li><b>${esc(a.rol)}:</b> ${esc(a.gorev)}</li>`).join('')}</ol></div>`;
     case 'izin': {
@@ -430,10 +459,11 @@ function refreshChatHeader() {
   $('#chatArka').hidden = !((S.sohbet && S.sohbet[chatId] && S.sohbet[chatId].arka));
   $('#chatDel').hidden = !e.dinamik;
   const ms = $('#chatModel');
-  const mk = e.model + '|' + S.modeller.secenekler.join();
-  if (ms.dataset.k !== mk) { ms.dataset.k = mk; ms.innerHTML = S.modeller.secenekler.map((m) => `<option value="${m}">${MODEL_AD[m]}</option>`).join(''); }
+  const opts = S.modeller.secenekler || [];
+  const mk = e.model + '|' + opts.map((m) => m.id).join();
+  if (ms.dataset.k !== mk) { ms.dataset.k = mk; ms.innerHTML = opts.map((m) => `<option value="${esc(m.id)}">${esc(m.ad)}</option>`).join(''); }
   if (document.activeElement !== ms) ms.value = e.model;
-  ms.title = 'Bu ajanın modeli — ' + (MODEL_ACIK[e.model] || '');
+  ms.title = 'Bu ajanın modeli — ' + modelDesc(e.model);
   $('#chatSend').disabled = c.busy;
 }
 async function openChat(id) {

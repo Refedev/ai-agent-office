@@ -86,13 +86,13 @@
   </dialog>
   <dialog id="ajanDlg">
     <div class="dlg-head"><b>Yeni ajan ekle</b><button type="button" class="x" id="ajanKapat" aria-label="Kapat">×</button></div>
-    <p class="dlg-note">Ajan, ofiste kendi masasıyla ve <code>calisanlar</code> klasöründe kendi iş tanımıyla (CLAUDE.md) oluşturulur. İstediğin zaman sohbetten ya da görev vererek çalıştırabilirsin.</p>
+    <p class="dlg-note">Ajan, ofiste kendi masasıyla ve <code>calisanlar</code> klasöründe kendi iş tanımıyla (GEMINI.md) oluşturulur. İstediğin zaman sohbetten ya da görev vererek çalıştırabilirsin.</p>
     <form id="ajanForm" class="fform" autocomplete="off">
       <label>Unvan<input id="ajRol" type="text" maxlength="40" placeholder="ör. Veri Analisti"></label>
       <label>Ne iş yapacak?<textarea id="ajAcik" rows="4" maxlength="3000" placeholder="ör. Satış verilerini okur, haftalık özet ve grafik hazırlar. Tahmin yürütmez, veri yoksa söyler."></textarea></label>
       <div class="frow">
         <label>Ekip / oda<select id="ajEkip"></select></label>
-        <label>Model<select id="ajModel"><option value="sonnet">Sonnet (dengeli)</option><option value="opus">Opus (en güçlü, pahalı)</option><option value="haiku">Haiku (hızlı, ucuz)</option></select></label>
+        <label>Model<select id="ajModel"><option value="gemini-4-hydrogen-high">Hydrogen High</option><option value="gemini-4-hydrogen-low">Hydrogen Low</option><option value="gemini-4-carbon-high">Carbon High</option><option value="gemini-4-neon-high">Neon High</option></select></label>
       </div>
       <div id="ajYeniEkip" class="frow" hidden>
         <label>Yeni ekip adı<input id="ajYeniAd" type="text" maxlength="30" placeholder="ör. Veri Ekibi"></label>

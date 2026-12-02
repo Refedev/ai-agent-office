@@ -237,8 +237,8 @@ h4{margin:14px 0 8px;font-size:12px;letter-spacing:.4px;text-transform:uppercase
 .modelbar label{font-size:12px;font-weight:600;flex:1;min-width:150px}
 .modelbar select,.chat-model{padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:12px}
 .modelbar small{flex-basis:100%;color:var(--muted);font-size:11px}
-.mchip{display:inline-block;margin-right:4px;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:700;color:#fff;vertical-align:middle}
-.mchip.m-haiku{background:#16a34a}.mchip.m-sonnet{background:#2563eb}.mchip.m-opus{background:#7c3aed}
+.mchip{display:inline-block;margin-right:4px;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:700;color:#fff;background:#475569;vertical-align:middle}
+.mchip.m-tier-fast{background:#16a34a}.mchip.m-tier-balanced{background:#2563eb}.mchip.m-tier-pro{background:#7c3aed}.mchip.m-tier-ultra{background:#db2777}.mchip.m-tier-orch{background:#0d9488}.mchip.m-tier-claude{background:#d97706}
 
 /* görev kartları (sohbette) */
 .gbas{align-self:stretch;padding:9px 11px;border:1px solid #e3d3a3;border-left:4px solid #e9b949;border-radius:10px;background:#fffaf0;font-size:12.5px}
